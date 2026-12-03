@@ -3,7 +3,7 @@
 🚀 **Live Demo:** https://lifelink-blood-donor-finder-mmcp.onrender.com
 
 📂 **GitHub Repository:** https://github.com/spandanaregula/LifeLink-Blood-Donor-Finder
-LifeLink is a web-based Blood Donor Finder application developed using Python Flask and SQLite. It helps users find available blood donors based on blood group, city, and donor name.
+LifeLink is a web-based Blood Donor Finder application developed usingPython Flask and PostgreSQL (Supabase). It helps users find available blood donors based on blood group, city, and donor name.
 
 ## 🎯 Project Objective
 
@@ -33,7 +33,7 @@ The main objective of LifeLink is to connect people who need blood with willing 
 | JavaScript | Frontend Interactions |
 | Python | Backend Programming |
 | Flask | Web Framework |
-| SQLite | Database |
+|  Python Flask and PostgreSQL (Supabase)| Database |
 
 ## 📂 Project Structure
 
@@ -133,7 +133,7 @@ Users can search donors using:
 
 **Project Name:** LifeLink – Blood Donor Finder
 
-**Developed Using:** Python Flask and SQLite
+**Developed Using:** Python Flask and PostgreSQL (Supabase)
 
 ---
 
