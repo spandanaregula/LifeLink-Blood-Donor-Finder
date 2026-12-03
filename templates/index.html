@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">A LITTLE HELP CAN SAVE A LIFE</span>
+    <h1>Donate blood.<br><span>Share hope.</span></h1>
+    <p>LifeLink helps people find willing blood donors by blood group and city. Join our community and make it easier to reach out when help is needed.</p>
+    <div class="hero-actions">
+      <a class="btn btn-light" href="{{ url_for('register') }}">Register as donor</a>
+      {% if session.get('user_id') %}<a class="btn btn-outline-light" href="{{ url_for('find_donors') }}">Find a donor</a>{% else %}<a class="btn btn-outline-light" href="{{ url_for('login') }}">Donor search login</a>{% endif %}
+    </div>
+  </div>
+  <div class="hero-art"><div class="blood-drop">♥</div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-note"><strong>Be someone's</strong><br>reason to smile.</div></div>
+</section>
+<section class="stats">
+  <div><strong>{{ total }}</strong><span>Available donor profiles</span></div>
+  <div><strong>{{ cities }}</strong><span>Cities represented</span></div>
+  <div><strong>8</strong><span>Blood groups supported</span></div>
+</section>
+<section class="intro">
+  <span class="eyebrow">HOW IT WORKS</span><h2>Help is closer than you think.</h2>
+  <div class="feature-grid">
+    <article class="feature"><div class="feature-icon">01</div><h3>Create an account</h3><p>Register securely with your name, email and password.</p></article>
+    <article class="feature"><div class="feature-icon">02</div><h3>Add donor details</h3><p>Choose your blood group, city and whether you are available.</p></article>
+    <article class="feature"><div class="feature-icon">03</div><h3>Find and connect</h3><p>Signed-in users can search available donors and view shared contact details.</p></article>
+  </div>
+  <p class="notice"><strong>Important:</strong> LifeLink is a student project directory, not an emergency or medical service. Always verify donor availability, eligibility and compatibility with a qualified healthcare professional. In an emergency, contact a hospital or local emergency service.</p>
+</section>
+{% endblock %}

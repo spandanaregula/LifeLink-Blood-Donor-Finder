@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}LifeLink | Blood Donor Finder{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+
+  <a class="brand" href="{{ url_for('home') }}">
+    <span class="brand-mark">♥</span> LifeLink
+  </a>
+
+  <nav>
+
+    <a href="{{ url_for('home') }}">Home</a>
+
+    {% if session.get('is_admin') %}
+
+      <a href="{{ url_for('admin_dashboard') }}">Admin Dashboard</a>
+      <a class="nav-cta" href="{{ url_for('admin_logout') }}">Admin Logout</a>
+
+    {% elif session.get('user_id') %}
+
+      <a href="{{ url_for('find_donors') }}">Find Donors</a>
+      <a href="{{ url_for('dashboard') }}">My Dashboard</a>
+      <a class="nav-cta" href="{{ url_for('logout') }}">Logout</a>
+
+    {% else %}
+
+      <a href="{{ url_for('login') }}">Login</a>
+      <a href="{{ url_for('admin_login') }}">Admin</a>
+      <a class="nav-cta" href="{{ url_for('register') }}">Become a Donor</a>
+
+    {% endif %}
+
+  </nav>
+
+</header>
+
+
+<main class="page">
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+
+    {% if messages %}
+
+      <div class="flash-wrap">
+
+        {% for category, message in messages %}
+
+          <div class="flash {{ category }}">
+            {{ message }}
+          </div>
+
+        {% endfor %}
+
+      </div>
+
+    {% endif %}
+
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+
+</main>
+
+
+<footer>
+  LifeLink · Connecting willing donors with people who need help
+</footer>
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

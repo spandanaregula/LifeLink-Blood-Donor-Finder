@@ -1,0 +1,27 @@
+
+{% extends "base.html" %}
+{% block title %}Admin Login | LifeLink{% endblock %}
+{% block content %}
+<section class="form-shell login-shell">
+  <div class="form-aside">
+    <span class="eyebrow">ADMIN PANEL</span>
+    <h1>Manage<br>LifeLink.</h1>
+    <p>Manage donor records and view platform statistics.</p>
+    <div class="aside-heart">♥</div>
+  </div>
+  <form class="form-card" method="POST">
+    <h2>Admin Login</h2>
+    <p class="muted">Authorized administrator access only.</p>
+    <label>Email
+      <input type="email" name="email" required placeholder="Admin email">
+    </label>
+    <label>Password
+      <input type="password" name="password" required placeholder="Admin password">
+    </label>
+    <button class="btn btn-primary full" type="submit">Login as Admin</button>
+    <p class="form-bottom">
+      <a href="{{ url_for('home') }}">Back to Home</a>
+    </p>
+  </form>
+</section>
+{% endblock %}

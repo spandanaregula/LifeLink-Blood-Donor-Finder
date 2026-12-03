@@ -1,0 +1,211 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | LifeLink{% endblock %}
+
+{% block content %}
+
+<section class="section-heading">
+    <span class="eyebrow">ADMIN CONTROL PANEL</span>
+    <h1>Admin Dashboard</h1>
+    <p>Monitor donors and manage registered donor records.</p>
+</section>
+
+<!-- Statistics Cards -->
+
+<div class="stats">
+
+    <div>
+        <strong>{{ total_users }}</strong>
+        <span>Registered Users</span>
+    </div>
+
+    <div>
+        <strong>{{ total_donors }}</strong>
+        <span>Total Donors</span>
+    </div>
+
+    <div>
+        <strong>{{ available_donors }}</strong>
+        <span>Available Donors</span>
+    </div>
+
+</div>
+
+<!-- Blood Group Chart -->
+
+<section class="panel" style="margin-top:25px">
+
+    <h2>Blood Group Statistics</h2>
+
+    <p>Available donors by blood group</p>
+
+    <div style="max-width:750px;margin:25px auto">
+        <canvas id="bloodChart"></canvas>
+    </div>
+
+</section>
+
+<!-- Blood Group Cards -->
+
+<section class="panel" style="margin-top:25px">
+
+    <h2>Blood Group Details</h2>
+
+    <div class="feature-grid">
+
+        {% for group in group_counts %}
+
+        <article class="feature">
+
+            <div class="feature-icon">
+                {{ group.blood_group }}
+            </div>
+
+            <h3>{{ group.count }} Donors</h3>
+
+            <p>Available donors</p>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<!-- Donor Records -->
+
+<section class="panel" style="margin-top:25px">
+
+    <h2>All Donor Records</h2>
+
+    <div style="overflow-x:auto">
+
+        <table style="width:100%;border-collapse:collapse;margin-top:20px;text-align:left">
+
+            <thead>
+                <tr>
+                    <th style="padding:12px">Name</th>
+                    <th style="padding:12px">Blood Group</th>
+                    <th style="padding:12px">City</th>
+                    <th style="padding:12px">Phone</th>
+                    <th style="padding:12px">Status</th>
+                    <th style="padding:12px">Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for donor in donors %}
+
+                <tr style="border-top:1px solid #f0dfe2">
+
+                    <td style="padding:12px">{{ donor.name }}</td>
+
+                    <td style="padding:12px">{{ donor.blood_group }}</td>
+
+                    <td style="padding:12px">{{ donor.city }}</td>
+
+                    <td style="padding:12px">{{ donor.phone }}</td>
+
+                    <td style="padding:12px">
+                        {{ 'Available' if donor.available else 'Unavailable' }}
+                    </td>
+
+                    <td style="padding:12px">
+
+                        <form method="POST"
+                              action="{{ url_for('delete_donor', donor_id=donor.id) }}"
+                              onsubmit="return confirm('Delete this donor record?')">
+
+                            <button class="btn btn-primary" type="submit">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="6" style="padding:20px;text-align:center">
+                        No donor records found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<!-- Chart.js -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const bloodLabels = [
+    {% for group in group_counts %}
+        {{ group.blood_group | tojson }}{% if not loop.last %},{% endif %}
+    {% endfor %}
+];
+
+const bloodValues = [
+    {% for group in group_counts %}
+        {{ group.count }}{% if not loop.last %},{% endif %}
+    {% endfor %}
+];
+
+const chartCanvas = document.getElementById("bloodChart");
+
+if (chartCanvas) {
+
+    new Chart(chartCanvas, {
+        type: "bar",
+
+        data: {
+            labels: bloodLabels,
+
+            datasets: [{
+                label: "Available Donors",
+                data: bloodValues,
+                backgroundColor: "#e94b62",
+                borderRadius: 8,
+                borderSkipped: false
+            }]
+        },
+
+        options: {
+            responsive: true,
+
+            plugins: {
+                legend: {
+                    display: true
+                }
+            },
+
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            }
+        }
+    });
+
+}
+
+</script>
+
+{% endblock %}
